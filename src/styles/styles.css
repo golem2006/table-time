@@ -1,0 +1,389 @@
+@charset "UTF-8";
+@media print {
+  .l-application-page-content {
+    overflow: inherit;
+  }
+  .schedule-table {
+    left: 0;
+    top: 0;
+    position: absolute;
+    min-width: 100vw;
+  }
+  .l-application-page-content .print-schedule-container .cell, .l-application-page-content .print-schedule-container .header-cell.lesson-number {
+    height: 58px;
+  }
+  .l-application-page-content .print-schedule-container .header-cell.day {
+    height: 348px;
+}
+}
+.custom-dropdown {
+  position: relative; /* Для позиционирования контента выпадающего списка */
+  display: inline-block; /* Или block, в зависимости от того, как хотите, чтобы он располагался */
+}
+
+/* Стили для видимой части (заголовка), на которую кликают */
+.dropdown-toggle {
+  cursor: pointer;
+  border: 1px solid #ccc;
+  padding: 8px 12px; /* Немного больше отступов */
+  border-radius: 4px;
+  background-color: white; /* Фон, чтобы было похоже на поле ввода */
+  display: flex;
+  justify-content: space-between; /* Для иконки справа */
+  align-items: center;
+  min-width: 150px; /* Минимальная ширина, если нужно */
+}
+
+/* Стиль для иконок стрелок */
+.dropdown-arrow {
+  margin-left: 10px;
+}
+
+/* Стиль для самого контента выпадающего списка */
+.dropdown-menu {
+  position: absolute;
+  display: block;
+  top: 100%; /* Располагается под toggler */
+  left: 0;
+  right: 0; /* Растягивается на ширину toggler */
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 10px;
+  max-height: 200px;
+  width: fit-content;
+  max-width: 400px;
+  overflow-y: auto;
+  background-color: white;
+  z-index: 1000; /* Чтобы был поверх других элементов */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15); /* Небольшая тень */
+}
+
+/* Стили для каждого элемента в выпадающем списке */
+.dropdown-item {
+  display: block;
+  margin-bottom: 5px;
+  cursor: pointer; /* Можно сделать весь элемент кликабельным */
+  padding: 5px; /* Небольшой отступ для кликабельности */
+  border-radius: 3px;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background-color: #f0f0f0; /* Цвет при наведении */
+}
+
+/* Стили для чекбокса внутри элемента */
+.dropdown-item input[type="checkbox"] {
+  margin-right: 8px;
+  vertical-align: middle; /* Выравнивание по центру */
+}
+
+/* Стили для текста элемента */
+.dropdown-item label {
+  display: flex; /* Используем flex для выравнивания чекбокса и текста */
+  align-items: center;
+  width: 100%; /* Чтобы label занимал всю ширину dropdown-item */
+}
+
+.subject-dropdown-menu {
+  position: absolute;
+  min-height: 18vh;
+  max-height: 30vh;
+  top: 69vh;
+  left: 0;
+  right: 0;
+  border: 1px solid #ccc;
+  background-color: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+  z-index: 100;
+  overflow-y: auto;
+  border-radius: 4px;
+  padding: 5px;
+}
+
+.subject-dropdown-item {
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border-radius: 3px;
+  transition: background-color 0.2s ease;
+}
+
+.subject-dropdown-item:hover {
+  background-color: #f0f0f0;
+}
+
+.subject-color-preview {
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  margin-right: 10px;
+  border: 1px solid #ccc;
+}
+
+.cell.w1 {
+  cursor: pointer;
+}
+
+.cell.ls {
+  cursor: pointer;
+}
+
+.print-schedule-container {
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.toggle-mode-button {
+    margin-bottom: 20px;
+    padding: 10px 15px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.toggle-mode-button:hover {
+    background-color: #45a049;
+}
+
+.print-schedule-container .schedule-table {
+    display: grid;
+    grid-template-columns: 50px 50px repeat(auto-fill, minmax(160px,1fr));
+    grid-auto-rows: minmax(50px, auto);
+    gap: 1px;
+    background-color: #ddd;
+    border: 1px solid #ddd;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(160px,1fr);
+    overflow-x: auto;
+}
+.print-schedule-container .schedule-table .table-row:nth-child(3) {
+  margin-left: -2px;
+}
+.print-schedule-container .table-row, .print-schedule-container .header-row {
+    display: flex;
+    flex-direction: column;
+}
+
+.print-schedule-container .header-row.numbers {
+    width: 50px;
+    padding-top: 38px;
+}
+
+.print-schedule-container .table-row {
+  margin-left: -1px;
+}
+
+.print-schedule-container .header-cell, .print-schedule-container .row-header, .print-schedule-container .cell {
+    background-color: white;
+    padding: 10px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.print-schedule-container .cell:not(.cell>.cell) {
+  border: 1px solid black;
+}
+.print-schedule-container .cell > .cell {
+  padding: 0;
+  height: 100%;
+}
+.print-schedule-container .cell, .print-schedule-container .header-cell.lesson-number {
+  height: 71px;
+}
+
+.print-schedule-container .row-header.empty, .print-schedule-container .cell.lesson {
+    background-color: #f5f5f5;
+}
+.print-schedule-container .header-cell.empty {
+  background-color: #e0e0e0;
+  border: 0;
+  height: 38.6px;
+}
+
+.print-schedule-container .header-cell.day {
+    font-weight: bold;
+    font-size: 22px;
+    padding-right: 0;
+    background-color: #e0e0e0;
+    height: 426px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+}
+
+.print-schedule-container .separator {
+  border-bottom: 2px solid black;
+}
+
+.print-schedule-container .header-cell.lesson-number, .print-schedule-container .row-header {
+    font-weight: bold;
+    background-color: #e0e0e0;
+    border: 1px solid black;
+}
+
+.print-schedule-container .header-cell {
+  border: 1px solid black;
+}
+
+.print-schedule-container .row-header.group-teacher {
+    font-weight: bold;
+    background-color: #e0e0e0;
+    text-align: left;
+    padding-left: 10px;
+}
+
+.print-schedule-container .cell.empty {
+    background-color: #f9f9f9;
+}
+
+.print-schedule-container .cell.lesson {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+}
+
+.print-schedule-container .lesson-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.print-schedule-container .lesson-cabinets, .print-schedule-container .lesson-group {
+    font-size: 0.8em;
+    color: #666;
+}
+
+.status-selector {
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-selector label {
+  font-size: 14px;
+  color: #333;
+}
+
+.status-dropdown {
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: white;
+  cursor: pointer;
+}
+
+.status-dropdown:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.table-row-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.ahh {
+  min-width: 180px;
+}
+
+.tooltip-sign {
+    position: absolute;
+    display: inline-block;
+    color: black;
+    z-index: 4;
+}
+
+.tooltip-container .tooltip-text {
+    display: none;
+    width: auto;
+    min-width: 100px;
+    padding: 8px;
+    border-radius: 5px;
+    color: #fff;
+    text-align: center;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 590;
+    transform: translateX(50%) translateY(-25%);
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    pointer-events: none;
+    background-color: rgba(0, 0, 0, 0.7);
+    position: absolute;
+}
+.tooltip-container:hover .tooltip-text {
+    display: block;
+    opacity: 1;
+    z-index: 5;
+}
+.tooltip-container {
+  cursor: help;
+  z-index: 4;
+}
+.grid-lessons .grid-lessons-row .lesson.tooltip-container {
+  font-weight: 900;
+  z-index: 4;
+  color: red;
+}
+
+.delete-icon:hover, .save-button:hover, .copy-icon:hover {
+  opacity: 0.5;
+}
+
+.notification {
+  position: fixed;
+  bottom: 15vh;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  background-color: rgba(0, 0, 0, 0.7); /* Черно-прозрачный фон */
+  color: white; /* Белый цвет текста */
+  border-radius: 8px; /* Скругленные края */
+  font-family: sans-serif;
+  font-size: 16px;
+  z-index: 10000; /* Убедимся, что оно поверх всего */
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  pointer-events: none; /* Чтобы не мешать кликам под ним */
+}
+
+mark {
+  background-color: yellow;
+  color: black;
+}
+
+.search-results {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 0 10px 10px 10px;
+  position: relative;
+  z-index: 5;
+  background-color: white;
+}
+
+.search-result {
+  padding: 5px;
+  cursor: pointer;
+}
+
+.search-result:hover {
+  color: #007bff;
+  background-color: #f0f0f0;
+}
+.search-highlight {
+  background-color: #ffff00;
+  display: inline; /* Важно, чтобы не ломать вёрстку */
+}
+
+/* Исключаем подсветку в квадратных скобках (если нужно) */
+.search-highlight span {
+  display: inline; /* Исправляем проблему с display: none */
+}
